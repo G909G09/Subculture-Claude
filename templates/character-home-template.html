@@ -1,0 +1,432 @@
+<title>Character Home Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;1,400&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     RESKIN GUIDE — this whole page is styled from the variables
+     below. To make this character your own, you only need to
+     touch this block (and the text further down).
+       --paper / --paper-line   → background + grid
+       --ink / --ink-soft       → text colors
+       --accent                 → names, headers, links
+       --accent-do / --accent-dont → permission tags
+     Everything else (spacing, type, layout) will follow.
+     ============================================================ */
+  :root {
+    --paper: #eeebe1;
+    --paper-raised: #f6f4ec;
+    --paper-line: #d9d3c3;
+    --ink: #27231e;
+    --ink-soft: #5c5648;
+    --ink-faint: #8b8371;
+    --accent: #6e5a8c;
+    --accent-soft: #ece7f3;
+    --accent-do: #4f6f52;
+    --accent-do-soft: #e5ecdf;
+    --accent-dont: #92473f;
+    --accent-dont-soft: #f3e3df;
+    --hairline: 1px solid var(--paper-line);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #211e23;
+      --paper-raised: #2a262c;
+      --paper-line: #3a3540;
+      --ink: #ece7e0;
+      --ink-soft: #b4ac9f;
+      --ink-faint: #7d7568;
+      --accent: #bda6e6;
+      --accent-soft: #34304a;
+      --accent-do: #9bc19a;
+      --accent-do-soft: #2c342a;
+      --accent-dont: #e2a49c;
+      --accent-dont-soft: #3a2c2a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #211e23;
+    --paper-raised: #2a262c;
+    --paper-line: #3a3540;
+    --ink: #ece7e0;
+    --ink-soft: #b4ac9f;
+    --ink-faint: #7d7568;
+    --accent: #bda6e6;
+    --accent-soft: #34304a;
+    --accent-do: #9bc19a;
+    --accent-do-soft: #2c342a;
+    --accent-dont: #e2a49c;
+    --accent-dont-soft: #3a2c2a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(var(--paper-line) 1px, transparent 1px) 0 0 / 22px 22px,
+      var(--paper);
+    color: var(--ink);
+    font-family: "Karla", ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  a { color: var(--accent); }
+
+  .sheet {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  /* ---- header ---- */
+  header.card {
+    background: var(--paper-raised);
+    border: var(--hairline);
+    padding: 32px 32px 28px;
+    position: relative;
+  }
+  .kicker {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  h1.name {
+    font-family: "Petrona", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    margin: 6px 0 4px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .tagline {
+    font-family: "Petrona", Georgia, serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 4px 10px;
+    background: var(--accent-soft);
+  }
+
+  /* ---- body layout: rail + main ---- */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+    border: var(--hairline);
+    border-top: none;
+    background: var(--paper-raised);
+  }
+  @media (max-width: 620px) {
+    .body-grid { grid-template-columns: 1fr; }
+    .rail { border-right: none !important; border-bottom: var(--hairline); }
+  }
+
+  .rail {
+    padding: 28px 22px;
+    border-right: var(--hairline);
+  }
+  .rail h2 {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 14px;
+  }
+  .fact-list { display: flex; flex-direction: column; gap: 12px; }
+  .fact dt {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+  .fact dd {
+    margin: 2px 0 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .refs {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ref-slot {
+    aspect-ratio: 3 / 4;
+    border: 1px dashed var(--ink-faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+    line-height: 1.4;
+  }
+
+  .main { padding: 28px 32px 8px; }
+
+  section.block { padding: 22px 0; }
+  section.block + section.block {
+    border-top: 1px dashed var(--paper-line);
+  }
+  section.block h2 {
+    font-family: "Petrona", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin: 0 0 12px;
+    color: var(--accent);
+  }
+  section.block p { margin: 0 0 12px; color: var(--ink); }
+  section.block p:last-child { margin-bottom: 0; }
+
+  .trivia-list, .quirk-list {
+    margin: 0;
+    padding-left: 1.15em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* ---- connections ---- */
+  .connection {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    padding: 12px 0;
+    align-items: baseline;
+  }
+  .connection + .connection { border-top: 1px solid var(--paper-line); }
+  .connection .who {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .connection .tag {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    grid-column: 2;
+  }
+  .connection .note {
+    grid-column: 2;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  /* ---- permissions ---- */
+  .perm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 560px) { .perm-grid { grid-template-columns: 1fr; } }
+  .perm-col h3 {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  .perm-col.do h3 { color: var(--accent-do); }
+  .perm-col.dont h3 { color: var(--accent-dont); }
+  .perm-col ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 6px; }
+  .perm-col.do { background: var(--accent-do-soft); padding: 14px 16px; }
+  .perm-col.dont { background: var(--accent-dont-soft); padding: 14px 16px; }
+
+  footer.foot {
+    margin-top: 18px;
+    padding: 18px 32px 26px;
+    font-size: 13px;
+    color: var(--ink-faint);
+    border: var(--hairline);
+    border-top: none;
+    background: var(--paper-raised);
+  }
+  footer.foot p { margin: 0 0 8px; }
+
+  details.howto {
+    margin-top: 28px;
+    border: 1px dashed var(--paper-line);
+    padding: 4px 18px;
+  }
+  details.howto summary {
+    cursor: pointer;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding: 12px 0;
+  }
+  details.howto[open] summary { color: var(--ink-soft); }
+  details.howto .howto-body { padding-bottom: 16px; font-size: 14.5px; color: var(--ink-soft); }
+  details.howto .howto-body ul { padding-left: 1.2em; }
+  details.howto code {
+    font-family: "Space Mono", ui-monospace, monospace;
+    background: var(--accent-soft);
+    padding: 1px 5px;
+    font-size: 0.85em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet { animation: rise 0.5s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="card">
+    <div class="kicker">Character Home · Original Character</div>
+    <h1 class="name">Marlowe Vantree</h1>
+    <p class="tagline">keeps a garden of things that shouldn't grow in winter</p>
+    <div class="chips">
+      <span class="chip">she/they</span>
+      <span class="chip">26 years</span>
+      <span class="chip">moth-marked human</span>
+      <span class="chip">hedge apothecary</span>
+    </div>
+  </header>
+
+  <div class="body-grid">
+    <aside class="rail">
+      <h2>At a Glance</h2>
+      <dl class="fact-list">
+        <div class="fact"><dt>Pronouns</dt><dd>she/they</dd></div>
+        <div class="fact"><dt>Species</dt><dd>Human, moth-marked</dd></div>
+        <div class="fact"><dt>Birthday</dt><dd>Nov 3</dd></div>
+        <div class="fact"><dt>Height</dt><dd>5'4"</dd></div>
+        <div class="fact"><dt>Occupation</dt><dd>Traveling apothecary</dd></div>
+        <div class="fact"><dt>Vibe</dt><dd>Chaotic kind</dd></div>
+        <div class="fact"><dt>Theme</dt><dd>Woodsmoke, tin bells</dd></div>
+      </dl>
+
+      <div class="refs">
+        <div class="ref-slot">front<br>reference</div>
+        <div class="ref-slot">back<br>reference</div>
+        <div class="ref-slot">expression<br>sheet</div>
+        <div class="ref-slot">outfit<br>variant</div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <section class="block">
+        <h2>Overview</h2>
+        <p>Marlowe travels the hill towns in a cart that smells like crushed juniper, trading tinctures for gossip and gossip for a place to sleep. Three winters ago a moth settled over their left eye and never left — most people assume it's a very good tattoo. It is not.</p>
+        <p>They are the kind of stranger a village decides to trust by the second visit, mostly because they remember everyone's name and never charge the people who can't pay.</p>
+      </section>
+
+      <section class="block">
+        <h2>Personality</h2>
+        <p>Blunt in a way that reads as rude before it reads as caring — Marlowe will tell you your wound looks infected in the same breath as offering to fix it. Fiercely generous with medicine, deeply stingy with sentiment. Holds grudges against specific kinds of weather. Cries at weddings that aren't theirs and never at their own bad news.</p>
+      </section>
+
+      <section class="block">
+        <h2>Voice &amp; Mannerisms</h2>
+        <ul class="quirk-list">
+          <li>Calls almost everyone "moth" as a term of endearment — reserves people's actual names for when they're in trouble.</li>
+          <li>Counts things under their breath when anxious: doorframes, stitches, the days since the last letter from home.</li>
+          <li>Speaks slowly to strangers and very fast to old friends, so the shift itself is a kind of compliment.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Connections</h2>
+        <div class="connection">
+          <span class="who">Osric Bellhouse</span>
+          <span class="tag">Found family</span>
+          <p class="note">The blacksmith who taught them to read. Writes once a season, always underlines the wrong words.</p>
+        </div>
+        <div class="connection">
+          <span class="who">Tallith Row</span>
+          <span class="tag">Rival</span>
+          <p class="note">A licensed physician who thinks Marlowe's tinctures are dangerous nonsense. She is sometimes right.</p>
+        </div>
+        <div class="connection">
+          <span class="who">The moth</span>
+          <span class="tag">???</span>
+          <p class="note">Doesn't talk. Marlowe insists it has opinions anyway.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Trivia</h2>
+        <ul class="trivia-list">
+          <li>Cannot whistle, has never admitted this.</li>
+          <li>Keeps every cork from every bottle they've ever emptied in a jar labeled "later."</li>
+          <li>Allergic to the one flower their tinctures rely on most.</li>
+          <li>Has been mistaken for a ghost twice, a tax collector once.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Permissions</h2>
+        <div class="perm-grid">
+          <div class="perm-col do">
+            <h3>Do</h3>
+            <ul>
+              <li>Fanart, redraws, and doodles — please tag me, I will lose my mind happily</li>
+              <li>Platonic RP starters and ask-memes</li>
+              <li>Fan color palettes / outfit swaps</li>
+            </ul>
+          </div>
+          <div class="perm-col dont">
+            <h3>Don't</h3>
+            <ul>
+              <li>NSFW or shipping content</li>
+              <li>Major redesigns without asking first</li>
+              <li>Use in paid or commercial work</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="foot">
+    <p>Marlowe Vantree — original character, est. this page. Art and lore © their creator. Please don't repost without credit.</p>
+    <p>Last updated whenever I next change my mind about the trivia section.</p>
+  </footer>
+
+  <details class="howto">
+    <summary>Using this template for your own character</summary>
+    <div class="howto-body">
+      <p>Everything above is a working example, not a mockup — swap it for your own character's details section by section.</p>
+      <ul>
+        <li>Colors live in one place: the <code>:root</code> block at the top of the CSS. Change <code>--accent</code> first — most of the page follows from it.</li>
+        <li>The four boxes in the sidebar are reference-image slots. Drop your own images in and delete the placeholder text, or delete the whole <code>.refs</code> block if you don't have art yet.</li>
+        <li>Add or remove <code>section.block</code> chunks freely — the dashed divider between sections is automatic, you don't need to add it by hand.</li>
+        <li>No build step, no dependencies beyond the two Google Fonts linked at the top. Save as one <code>.html</code> file and it runs anywhere — Neocities, itch.io, a personal domain, wherever you keep your character's home.</li>
+      </ul>
+    </div>
+  </details>
+
+</div>
