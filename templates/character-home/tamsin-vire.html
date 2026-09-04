@@ -1,0 +1,417 @@
+<!--
+  CHARACTER HOME — riso dossier layout
+  free code, no credit link required (a mention is nice but not owed to anyone)
+
+  HOW TO USE THIS
+  1. Ctrl+F for "TAMSIN VIRE" and swap in your character's name — it appears
+     three places (masthead, page title, footer).
+  2. Everything you'd actually rewrite lives between the SWAP-IN markers
+     below. Skip the CSS unless you want to change the palette (see the
+     three --ink/--sun/--tide/--murk variables at the top of the <style>).
+  3. The PORTRAIT block is a plain color square with initials by default —
+     no broken image icon if you never add art. To use a real image,
+     replace the .ch-portrait div's contents with an <img src="...">.
+  4. The STAT BLOCK near the bottom is built for tabletop play (class,
+     level, carried gear). If your character isn't in a TRPG, delete the
+     <section class="ch-stats"> block entirely — nothing else depends on it.
+  5. This is a fragment, not a full page — paste it straight into a
+     Toyhouse / Neocities / carrd bio field. All styles are scoped under
+     .ch-root so it won't leak into whatever page it lands on.
+  6. Column count, font sizes etc. live in the CSS under "layout" — it's
+     one file, just scroll.
+-->
+<title>Tamsin Vire — Field Dossier</title>
+<style>
+  .ch-root {
+    /* ---- palette: swap these four and the whole thing recolors ---- */
+    --paper: #e7e2d3;
+    --ink: #211f1c;
+    --sun: #e2632b;   /* riso "orange" */
+    --tide: #1b6e77;  /* riso "teal" */
+    --murk: #503149;  /* the muddy tone orange+teal make when they overprint */
+    --paper-dim: #dcd6c4;
+    --rule: rgba(33, 31, 28, 0.18);
+
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.55;
+    max-width: 880px;
+    margin: 0 auto;
+    border: 3px solid var(--ink);
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ch-root * { box-sizing: border-box; }
+
+  .ch-root .ch-mono {
+    font-family: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  .ch-root .ch-display {
+    font-family: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
+  /* ---- halftone texture, pure CSS, no image assets ---- */
+  .ch-root .ch-halftone {
+    background-image: radial-gradient(var(--ink) 1px, transparent 1.4px);
+    background-size: 7px 7px;
+    background-position: 0 0;
+    opacity: 0.16;
+  }
+
+  /* ---- torn/zigzag edge used between sections ---- */
+  .ch-root .ch-tear {
+    height: 11px;
+    background:
+      linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0,
+      linear-gradient(45deg, var(--paper) 50%, transparent 50%) 0 0;
+    background-size: 14px 14px;
+    background-color: var(--ink);
+  }
+
+  /* ============ masthead ============ */
+  .ch-root .ch-masthead {
+    position: relative;
+    padding: 2.1rem 1.8rem 1.6rem;
+    background: var(--sun);
+    color: var(--paper);
+    overflow: hidden;
+    border-bottom: 3px solid var(--ink);
+  }
+  .ch-root .ch-masthead::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--ink) 1px, transparent 1.4px);
+    background-size: 8px 8px;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .ch-root .ch-kicker {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+  .ch-root .ch-title {
+    font-size: clamp(2.6rem, 9vw, 4.6rem);
+    line-height: 0.92;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .ch-root .ch-tagline {
+    margin: 0.55rem 0 0;
+    font-size: 1.05rem;
+    max-width: 34ch;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ body grid ============ */
+  .ch-root .ch-body {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 0;
+  }
+  @media (max-width: 620px) {
+    .ch-root .ch-body { grid-template-columns: 1fr; }
+    .ch-root .ch-sidebar { border-right: none !important; border-bottom: 3px solid var(--ink); }
+  }
+
+  .ch-root .ch-sidebar {
+    border-right: 3px solid var(--ink);
+    padding: 1.5rem 1.3rem;
+    background: var(--paper-dim);
+  }
+
+  .ch-root .ch-portrait {
+    aspect-ratio: 1;
+    width: 100%;
+    background: var(--tide);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 900;
+    font-size: 3.4rem;
+    border: 3px solid var(--ink);
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .ch-root .ch-facts { list-style: none; margin: 0; padding: 0; }
+  .ch-root .ch-facts li {
+    display: grid;
+    grid-template-columns: 5.4rem 1fr;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ch-root .ch-facts li:last-child { border-bottom: none; }
+  .ch-root .ch-facts dt,
+  .ch-root .ch-facts .ch-fact-label {
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+  }
+
+  .ch-root .ch-jump {
+    margin: 1.4rem 0 0;
+    padding-top: 1.2rem;
+    border-top: 3px double var(--ink);
+  }
+  .ch-root .ch-jump-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    opacity: 0.65;
+    margin: 0 0 0.6rem;
+  }
+  .ch-root .ch-jump ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .ch-root .ch-jump a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.86rem;
+    border-bottom: 1px solid transparent;
+  }
+  .ch-root .ch-jump a:hover,
+  .ch-root .ch-jump a:focus-visible { border-bottom-color: var(--sun); }
+
+  /* ============ main column ============ */
+  .ch-root .ch-main { padding: 0; }
+  .ch-root .ch-section { padding: 1.7rem 1.9rem; scroll-margin-top: 1rem; }
+
+  .ch-root .ch-section-num {
+    font-size: 0.75rem;
+    color: var(--sun);
+    margin: 0 0 0.25rem;
+    letter-spacing: 0.12em;
+  }
+  .ch-root .ch-section h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1.7rem;
+  }
+  .ch-root .ch-section p { margin: 0 0 0.85rem; max-width: 62ch; }
+  .ch-root .ch-section p:last-child { margin-bottom: 0; }
+
+  .ch-root .ch-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; }
+  .ch-root .ch-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.6rem;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .ch-root .ch-rel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .ch-root .ch-rel-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
+    align-items: baseline;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ch-root .ch-rel-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .ch-root .ch-rel-name { font-weight: 600; grid-column: 1; }
+  .ch-root .ch-rel-tag {
+    grid-column: 2;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--murk);
+    align-self: start;
+  }
+  .ch-root .ch-rel-note { grid-column: 1 / -1; font-size: 0.92rem; opacity: 0.85; margin: 0; }
+
+  .ch-root .ch-trivia { margin: 0; padding-left: 1.1rem; }
+  .ch-root .ch-trivia li { margin-bottom: 0.5rem; }
+  .ch-root .ch-quote {
+    margin: 1.1rem 0 0;
+    padding: 0.9rem 1rem;
+    border-left: 4px solid var(--sun);
+    background: var(--paper-dim);
+    font-style: italic;
+  }
+
+  /* ---- optional TRPG stat block ---- */
+  .ch-root .ch-stats {
+    background: var(--murk);
+    color: var(--paper);
+  }
+  .ch-root .ch-stats h2 { color: var(--paper); }
+  .ch-root .ch-stats .ch-section-num { color: var(--sun); }
+  .ch-root .ch-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.9rem;
+    margin: 0 0 1rem;
+  }
+  .ch-root .ch-stat-box {
+    border: 1.5px solid var(--paper);
+    padding: 0.7rem 0.8rem;
+  }
+  .ch-root .ch-stat-box .ch-stat-k { font-size: 0.68rem; letter-spacing: 0.1em; opacity: 0.75; display: block; margin-bottom: 0.3rem; }
+  .ch-root .ch-stat-box .ch-stat-v { font-size: 1.15rem; font-weight: 700; }
+  .ch-root .ch-carry { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+
+  /* ============ footer / indicia ============ */
+  .ch-root .ch-footer {
+    padding: 1rem 1.9rem 1.3rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    opacity: 0.68;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+
+<div class="ch-root">
+
+  <!-- ===== masthead — SWAP IN: name + one-line tagline + dossier number ===== -->
+  <header class="ch-masthead">
+    <p class="ch-kicker ch-mono">FIELD DOSSIER — NO. 04 · THE LONG COAST SURVEY</p>
+    <h1 class="ch-title ch-display">Tamsin Vire</h1>
+    <p class="ch-tagline">draws maps of roads that don't exist yet</p>
+  </header>
+
+  <div class="ch-tear" aria-hidden="true"></div>
+
+  <div class="ch-body">
+    <!-- ===== sidebar: portrait + quick facts ===== -->
+    <aside class="ch-sidebar">
+      <!-- swap for <img src="yourart.png" alt="Tamsin Vire"> if you have art -->
+      <div class="ch-portrait" aria-hidden="true">TV</div>
+
+      <ul class="ch-facts ch-mono">
+        <li><span class="ch-fact-label">SPECIES</span><span>Human, mostly</span></li>
+        <li><span class="ch-fact-label">ROLE</span><span>Scout, cartographer</span></li>
+        <li><span class="ch-fact-label">AGE</span><span>29</span></li>
+        <li><span class="ch-fact-label">ALIGNMENT</span><span>Chaotic good, allegedly</span></li>
+        <li><span class="ch-fact-label">SETTING</span><span>The Long Coast (homebrew)</span></li>
+        <li><span class="ch-fact-label">STATUS</span><span>Missing, presumed drawing</span></li>
+      </ul>
+
+      <nav class="ch-jump">
+        <p class="ch-jump-title ch-mono">ON THIS PAGE</p>
+        <ul class="ch-mono">
+          <li><a href="#ch-appearance">Appearance</a></li>
+          <li><a href="#ch-personality">Personality</a></li>
+          <li><a href="#ch-background">Background</a></li>
+          <li><a href="#ch-relationships">Relationships</a></li>
+          <li><a href="#ch-notes">Notes &amp; trivia</a></li>
+          <li><a href="#ch-stats">Play stats</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== main sections ===== -->
+    <main class="ch-main">
+      <section class="ch-section" id="ch-appearance">
+        <p class="ch-section-num ch-mono">01</p>
+        <h2 class="ch-display">Appearance</h2>
+        <p>Tamsin is tall in the way that makes doorframes personal enemies, all forearms and unfinished sentences. Sun's done a number on her — freckles stacked three deep across the nose, hair gone the color of dry wheat at the ends where it used to be brown.</p>
+        <p>She keeps a surveyor's pencil behind one ear so consistently that people forget it isn't a piercing. Boots always look one season past done. Never seen without the satchel; would probably die before parting with it.</p>
+      </section>
+
+      <div class="ch-tear" aria-hidden="true"></div>
+
+      <section class="ch-section" id="ch-personality">
+        <p class="ch-section-num ch-mono">02</p>
+        <h2 class="ch-display">Personality</h2>
+        <p>Trusts a map over a person nine times out of ten, and has been burned enough by the tenth to keep the ratio. Funny in the specific way of someone who's spent a lot of time alone — the jokes land a beat late because she forgets other people are supposed to laugh out loud.</p>
+        <p>Stubborn to a fault about finishing what she starts, even when what she started was a bad idea three towns ago.</p>
+        <div class="ch-tags ch-mono">
+          <span class="ch-tag">OBSERVANT</span>
+          <span class="ch-tag">SLOW TO TRUST</span>
+          <span class="ch-tag">FINISHES WHAT SHE STARTS</span>
+          <span class="ch-tag">BAD AT GOODBYES</span>
+        </div>
+      </section>
+
+      <div class="ch-tear" aria-hidden="true"></div>
+
+      <section class="ch-section" id="ch-background">
+        <p class="ch-section-num ch-mono">03</p>
+        <h2 class="ch-display">Background</h2>
+        <p>Apprenticed to the county surveyor at eleven, because she was the only kid who could sit still long enough to hold a plumb line. Left at nineteen when the roads ran out and the coastline started doing things the old maps didn't account for.</p>
+        <p>Has been redrawing the Long Coast, one bad ferry ride at a time, ever since — less because anyone's paying her and more because an unmapped place feels, to her, like an unfinished argument.</p>
+      </section>
+
+      <div class="ch-tear" aria-hidden="true"></div>
+
+      <section class="ch-section" id="ch-relationships">
+        <p class="ch-section-num ch-mono">04</p>
+        <h2 class="ch-display">Relationships</h2>
+        <ul class="ch-rel-list">
+          <li>
+            <span class="ch-rel-name">Corvin Aashe</span>
+            <span class="ch-rel-tag ch-mono">MENTOR</span>
+            <p class="ch-rel-note">Retired surveyor, taught her everything. Still sends letters she doesn't answer fast enough.</p>
+          </li>
+          <li>
+            <span class="ch-rel-name">Wick</span>
+            <span class="ch-rel-tag ch-mono">FOUND FAMILY</span>
+            <p class="ch-rel-note">A dog of indeterminate breed and worse opinions.</p>
+          </li>
+          <li>
+            <span class="ch-rel-name">Isolde Bram</span>
+            <span class="ch-rel-tag ch-mono">RIVAL, MAYBE MORE</span>
+            <p class="ch-rel-note">Competing cartographer for the same coastal commission. Neither will admit who's better.</p>
+          </li>
+        </ul>
+      </section>
+
+      <div class="ch-tear" aria-hidden="true"></div>
+
+      <section class="ch-section" id="ch-notes">
+        <p class="ch-section-num ch-mono">05</p>
+        <h2 class="ch-display">Notes &amp; trivia</h2>
+        <ul class="ch-trivia">
+          <li>Can't swim. Refuses to fix this.</li>
+          <li>Names every boat she takes. Never the same name twice.</li>
+          <li>Keeps every map she's ever finished. Burns every one she abandons.</li>
+        </ul>
+        <p class="ch-quote">"A blank space on a map isn't empty. It's just rude."</p>
+      </section>
+
+      <!-- optional — delete this whole <section> if your character isn't in a TRPG -->
+      <section class="ch-section ch-stats" id="ch-stats">
+        <p class="ch-section-num ch-mono">06</p>
+        <h2 class="ch-display">Play stats</h2>
+        <div class="ch-stat-grid ch-mono">
+          <div class="ch-stat-box"><span class="ch-stat-k">CLASS</span><span class="ch-stat-v">Ranger</span></div>
+          <div class="ch-stat-box"><span class="ch-stat-k">LEVEL</span><span class="ch-stat-v">6</span></div>
+          <div class="ch-stat-box"><span class="ch-stat-k">KEY STAT</span><span class="ch-stat-v">WIS +4</span></div>
+          <div class="ch-stat-box"><span class="ch-stat-k">BACKGROUND</span><span class="ch-stat-v">Outlander</span></div>
+        </div>
+        <ul class="ch-carry ch-mono">
+          <li>Brass compass (doesn't point north)</li>
+          <li>Half-finished coastal chart</li>
+          <li>A knife she's bad at using</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <div class="ch-halftone" style="height: 8px;" aria-hidden="true"></div>
+  <footer class="ch-footer ch-mono">
+    <span>TAMSIN VIRE — FIELD DOSSIER</span>
+    <span>code free to use / edit / repost, credit appreciated not required</span>
+  </footer>
+</div>
